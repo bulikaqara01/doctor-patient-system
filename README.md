@@ -27,6 +27,21 @@ A PHP 8 and MySQL clinic-management application for fictional training data. It 
 
 6. Open `http://localhost/projekti2/` and sign in.
 
+## Wasmer deployment
+
+Configure the MySQL database through environment variables. Do not commit database credentials:
+
+```sh
+DB_HOST=db.example.wasmernet.com
+DB_PORT=3306
+DB_NAME=doctor_patient_db
+DB_USER=...
+DB_PASSWORD=...
+```
+
+`DATABASE_URL=mysql://user:password@host:port/database` is also supported. Import `database.sql`,
+then run `php setup_admin.php` once inside the deployed environment.
+
 ## Demo account
 
 - Administrator: `admin@clinic.test`

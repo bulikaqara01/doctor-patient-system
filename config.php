@@ -17,21 +17,42 @@ function db(): PDO
         return $pdo;
     }
 
-    $host = getenv('DB_HOST') ?: 'db.fr-roub1.bengt.wasmernet.com';
-    $database = getenv('DB_NAME') ?: 'db_080758f9';
-    $username = getenv('DB_USER') ?: 'user_3317c91d';
-    $password = getenv('DB_PASSWORD') ?: 'pw_fVQRSOdzikStCBTStEQagGmXOYnnr4Gg';
-    $port = getenv('DB_PORT') ?: '20184';
-    $pdo = new PDO(
-        "mysql:host={$host};dbname={$database};charset=utf8mb4",
-        $username,
-        $password,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]
-    );
+    $databaseUrl = getenv('DATABASE_URL');
+    if ($databaseUrl) {
+        $url = parse_url($databaseUrl);
+        $host = $url['host'] ?? '127.0.0.1';
+        $port = (string) ($url['port'] ?? '3306');
+        $database = isset($url['path']) ? ltrim((string) $url['path'], '/') : '';
+        $username = $url['user'] ?? '';
+        $password = isset($url['pass']) ? rawurldecode((string) $url['pass']) : '';
+    } else {
+        $host = getenv('DB_HOST') ?: getenv('MYSQL_HOST') ?: '127.0.0.1';
+        $port = getenv('DB_PORT') ?: getenv('MYSQL_PORT') ?: '3306';
+        $database = getenv('DB_NAME') ?: getenv('MYSQL_DATABASE') ?: 'doctor_patient_db';
+        $username = getenv('DB_USER') ?: getenv('MYSQL_USER') ?: 'root';
+        $password = getenv('DB_PASSWORD') ?: getenv('MYSQL_PASSWORD') ?: '';
+    }
+
+    try {
+        $pdo = new PDO(
+            "mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4",
+            $username,
+            $password,
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+                PDO::ATTR_TIMEOUT => 5,
+                PDO::MYSQL_ATTR_CONNECT_TIMEOUT => 5,
+            ]
+        );
+    } catch (PDOException $exception) {
+        throw new RuntimeException(
+            'Database connection failed. Configure DB_HOST, DB_PORT, DB_NAME, DB_USER, and DB_PASSWORD.',
+            0,
+            $exception
+        );
+    }
 
     return $pdo;
 }

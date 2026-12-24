@@ -12,18 +12,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim((string) ($_POST['email'] ?? ''));
     $password = (string) ($_POST['password'] ?? '');
     if (filter_var($email, FILTER_VALIDATE_EMAIL) && $password !== '') {
-        $statement = db()->prepare('SELECT id, name, email, password, role FROM users WHERE email = ?');
-        $statement->execute([$email]);
-        $user = $statement->fetch();
-        if ($user && password_verify($password, $user['password'])) {
-            session_regenerate_id(true);
-            unset($user['password']);
-            $_SESSION['user'] = $user;
-            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-            redirect('index.php');
+        try {
+            $statement = db()->prepare('SELECT id, name, email, password, role FROM users WHERE email = ?');
+            $statement->execute([$email]);
+            $user = $statement->fetch();
+            if ($user && password_verify($password, $user['password'])) {
+                session_regenerate_id(true);
+                unset($user['password']);
+                $_SESSION['user'] = $user;
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+                redirect('index.php');
+            }
+        } catch (Throwable $exception) {
+            error_log($exception->getMessage());
+            $error = 'The database is currently unavailable. Please try again later.';
+        } finally {
+            unset($statement);
         }
     }
-    $error = 'Email or password is incorrect.';
+    if ($error === '') {
+        $error = 'Email or password is incorrect.';
+    }
 }
 
 show_page_start('Sign in');
