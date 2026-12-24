@@ -1,7 +1,3 @@
-CREATE DATABASE IF NOT EXISTS doctor_patient_db
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-USE doctor_patient_db;
 
 CREATE TABLE IF NOT EXISTS users (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,

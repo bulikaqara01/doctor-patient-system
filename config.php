@@ -17,10 +17,11 @@ function db(): PDO
         return $pdo;
     }
 
-    $host = getenv('DB_HOST') ?: '127.0.0.1';
-    $database = getenv('DB_NAME') ?: 'doctor_patient_db';
-    $username = getenv('DB_USER') ?: 'root';
-    $password = getenv('DB_PASSWORD') ?: '';
+    $host = getenv('DB_HOST') ?: 'db.fr-roub1.bengt.wasmernet.com';
+    $database = getenv('DB_NAME') ?: 'db_080758f9';
+    $username = getenv('DB_USER') ?: 'user_3317c91d';
+    $password = getenv('DB_PASSWORD') ?: 'pw_fVQRSOdzikStCBTStEQagGmXOYnnr4Gg';
+    $port = getenv('DB_PORT') ?: '20184';
     $pdo = new PDO(
         "mysql:host={$host};dbname={$database};charset=utf8mb4",
         $username,
