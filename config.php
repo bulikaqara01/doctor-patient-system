@@ -37,11 +37,11 @@ function db(): PDO
         $username = isset($url['user']) ? rawurldecode((string) $url['user']) : '';
         $password = isset($url['pass']) ? rawurldecode((string) $url['pass']) : '';
     } else {
-        $host = getenv('DB_HOST') ?: getenv('MYSQL_HOST') ?: '127.0.0.1';
-        $port = getenv('DB_PORT') ?: getenv('MYSQL_PORT') ?: '3306';
-        $database = getenv('DB_NAME') ?: getenv('MYSQL_DATABASE') ?: 'doctor_patient_db';
-        $username = getenv('DB_USER') ?: getenv('MYSQL_USER') ?: 'root';
-        $password = getenv('DB_PASSWORD') ?: getenv('MYSQL_PASSWORD') ?: '';
+        $host = getenv('DB_HOST') ?: getenv('MYSQL_HOST') ?: 'db.fr-roub1.bengt.wasmernet.com';
+        $port = getenv('DB_PORT') ?: getenv('MYSQL_PORT') ?: '20184';
+        $database = getenv('DB_NAME') ?: getenv('MYSQL_DATABASE') ?: 'db_6e93c7af';
+        $username = getenv('DB_USER') ?: getenv('MYSQL_USER') ?: 'user_c2b2ebe1';
+        $password = getenv('DB_PASSWORD') ?: getenv('MYSQL_PASSWORD') ?: 'pw_tfvhl84IkfCfiIekd7ikgz8KnRfRXDw1';
     }
 
     if ($database === '') {
