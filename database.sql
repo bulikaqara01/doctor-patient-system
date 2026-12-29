@@ -65,10 +65,6 @@ CREATE TABLE IF NOT EXISTS visits (
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- ==========================================
--- 2. SHTIMI I TË DHËNAVE (ADMIN, DOCTOR, PATIENTS)
--- ==========================================
-
 -- Admin (Email: admin@clinicdesk.local | Password: password)
 INSERT INTO users (name, email, password, role)
 VALUES (
