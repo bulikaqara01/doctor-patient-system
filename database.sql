@@ -1,6 +1,3 @@
--- ==========================================
--- 1. KRIJIMI I TABELAVE
--- ==========================================
 
 CREATE TABLE IF NOT EXISTS users (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
